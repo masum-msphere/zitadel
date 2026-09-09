@@ -2262,6 +2262,7 @@ InternalAuthZ:
         - "project.role.delete"
     - Role: "ORG_USER_GROUP_READ"
       Permissions:
+        - "org.read"
         - "user.read"
         - "user.global.read"
         - "user.grant.read"

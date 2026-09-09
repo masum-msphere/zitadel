@@ -210,7 +210,7 @@ func TestServer_UserInfo(t *testing.T) {
 				assertUserinfo,
 				func(t *testing.T, info *oidc.UserInfo) {
 					expectedUserGroups := []map[string]interface{}{
-						{"id": group1.GetId(), "name": "group1", "attributes": map[string]interface{}{"role": "admin"}},
+						{"id": group1.GetId(), "name": "group1", "attributes": map[string]interface{}{"role": []interface{}{"admin"}}},
 						{"id": group2.GetId(), "name": "group2"},
 					}
 					userGroupsClaim := info.Claims[oidc_api.ClaimUserGroupsDetails]
