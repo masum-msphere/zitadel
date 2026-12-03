@@ -114,10 +114,11 @@ message GroupUser {
   // Attributes are per-user key/value attributes attached to this user's
   // membership in the group, supplied at add time via AddGroupUser.
   // Absent when no attributes were set.
-  // Values can be either single strings or lists of strings.
+  // Values are always returned as a list of strings, also when a single value
+  // was supplied, so consumers never have to branch on the value type.
   map<string, google.protobuf.Value> attributes = 5 [
     (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {
-      example: "{\"role\":\"admin\",\"tags\":[\"tag1\",\"tag2\"]}";
+      example: "{\"role\":[\"admin\"],\"tags\":[\"tag1\",\"tag2\"]}";
     }
   ];
 }

@@ -490,6 +490,7 @@ func Test_GroupUsersToPb(t *testing.T) {
 					PreferredLoginName: "user1",
 					DisplayName:        "user1",
 					AvatarUrl:          "example.com/user1.png",
+					UserResourceOwner:  "org1",
 				},
 				{
 					GroupID:            "group1",
@@ -500,6 +501,7 @@ func Test_GroupUsersToPb(t *testing.T) {
 					PreferredLoginName: "user2",
 					DisplayName:        "user2",
 					AvatarUrl:          "example.com/user2.png",
+					UserResourceOwner:  "org1",
 				},
 				{
 					GroupID:            "group2",
@@ -510,6 +512,7 @@ func Test_GroupUsersToPb(t *testing.T) {
 					PreferredLoginName: "user1",
 					DisplayName:        "user1",
 					AvatarUrl:          "example.com/user1.png",
+					UserResourceOwner:  "org1",
 				},
 			},
 			want: []*group_v2.GroupUser{

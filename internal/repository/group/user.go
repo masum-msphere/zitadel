@@ -49,10 +49,10 @@ func (av *AttributeValue) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON always emits an array, even for a single value, so consumers get
+// a stable type. UnmarshalJSON still accepts a bare string, for values written
+// before this behaviour.
 func (av AttributeValue) MarshalJSON() ([]byte, error) {
-	if len(av) == 1 {
-		return json.Marshal(av[0])
-	}
 	return json.Marshal([]string(av))
 }
 

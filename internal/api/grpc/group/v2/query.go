@@ -254,17 +254,11 @@ func groupUserAttrsToProto(attrs database.Map[group.AttributeValue]) map[string]
 	}
 	result := make(map[string]*structpb.Value, len(attrs))
 	for k, v := range attrs {
-		if len(v) == 0 {
-			result[k] = structpb.NewStringValue("")
-		} else if len(v) == 1 {
-			result[k] = structpb.NewStringValue(v[0])
-		} else {
-			values := make([]*structpb.Value, len(v))
-			for i, str := range v {
-				values[i] = structpb.NewStringValue(str)
-			}
-			result[k] = structpb.NewListValue(&structpb.ListValue{Values: values})
+		values := make([]*structpb.Value, len(v))
+		for i, str := range v {
+			values[i] = structpb.NewStringValue(str)
 		}
+		result[k] = structpb.NewListValue(&structpb.ListValue{Values: values})
 	}
 	return result
 }
